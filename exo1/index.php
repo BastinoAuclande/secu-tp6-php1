@@ -1,5 +1,10 @@
 <?php
-// Tableau associatif : clé = nom de l'étudiant, valeur = sa moyenne
+// ============================================================
+// TP6 - Exercice 1 : Étudiants et notes
+// ============================================================
+
+// Ici on déclare un tableau associatif (vu dans le slide 25)
+// Les clés sont les noms, les valeurs sont les moyennes (float)
 $etudiantsNote = [
     "JOHN"   => 9,
     "BOB"    => 15.5,
@@ -7,9 +12,15 @@ $etudiantsNote = [
     "ROSIE"  => 13
 ];
 
-// Fonction qui vérifie si une note est suffisante (>= 10)
+// Ici on déclare une fonction avec paramètre et valeur de retour (vu dans le slide 30)
+// La fonction vérifie si une note est supérieure ou égale à 10
 function estAdmissible($note) {
-    return $note >= 10;
+    // Ici on utilise une structure conditionnelle if/else (vu dans le slide 35)
+    if ($note >= 10) {
+        return true;
+    } else {
+        return false;
+    }
 }
 ?>
 
@@ -17,40 +28,44 @@ function estAdmissible($note) {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Exercice 1 - Étudiants et notes</title>
+    <title>TP6 - Exercice 1 : Étudiants et notes</title>
 </head>
 <body>
 
-    <!-- Tableau HTML avec bordure -->
+    <!-- Ici on crée un tableau HTML avec id="table1" et border="1" -->
     <table id="table1" border="1">
-        <thead>
-            <tr>
-                <th>Étudiant</th>
-                <th>Note</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php
-            // Parcours du tableau associatif
-            foreach ($etudiantsNote as $nom => $note) {
-                // On détermine la couleur de fond selon l'admissibilité
-                if (estAdmissible($note)) {
-                    // Vert : RGB(136,248,136) -> #88F888
-                    $bg = "rgb(136,248,136)";
-                } else {
-                    // Rouge : RGB(251,173,173) -> #FBADAD
-                    $bg = "rgb(251,173,173)";
-                }
-            ?>
-                <!-- Ligne avec couleur de fond conditionnelle -->
-                <tr class="row" style="background-color: <?php echo $bg; ?>;">
-                    <td class="etud"><?php echo $nom; ?></td>
-                    <td class="note"><?php echo $note; ?></td>
-                </tr>
-            <?php
+        <!-- Ligne d'en-tête (sans classe row, donc pas colorée) -->
+        <tr>
+            <td>Etudiant</td>
+            <td>Note</td>
+        </tr>
+
+        <?php
+        // Ici on utilise une boucle foreach pour parcourir un tableau associatif (vu dans le slide 45)
+        // La boucle parcourt chaque étudiant (clé) et sa note (valeur)
+        foreach ($etudiantsNote as $etudiant => $note) {
+
+            // Ici on appelle la fonction estAdmissible avec la note courante (vu dans le slide 30)
+            $admissible = estAdmissible($note);
+
+            // Ici on utilise une structure conditionnelle pour choisir la couleur de fond (vu dans le slide 35)
+            if ($admissible) {
+                // RGB(136,248,136) : fond vert pour les admissibles
+                $couleurFond = "rgb(136,248,136)";
+            } else {
+                // RGB(251,173,173) : fond rouge pour les non admissibles
+                $couleurFond = "rgb(251,173,173)";
             }
-            ?>
-        </tbody>
+
+            // Ici on affiche une ligne de tableau avec la classe row et la couleur de fond (CSS inline)
+            echo '<tr class="row" style="background-color:' . $couleurFond . ';">';
+            // Ici on affiche la cellule de l'étudiant avec la classe etud
+            echo '<td class="etud">' . $etudiant . '</td>';
+            // Ici on affiche la cellule de la note avec la classe note
+            echo '<td class="note">' . $note . '</td>';
+            echo '</tr>';
+        }
+        ?>
     </table>
 
 </body>
